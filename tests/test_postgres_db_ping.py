@@ -31,5 +31,21 @@ async def ping_connection() -> bool:
 
     except Exception:
         return False
-        
+
+import asyncio
+import redis.asyncio as redis
+from core import get_config
+import pytest
+
+
+redis_client = redis.from_url(
+    config.redis_url,
+    decode_responses=True
+)
+
+@pytest.mark.asyncio
+async def test_redis():
+    await redis_client.set("message", "Redis Connected!")
+    result = await redis_client.get("message")
+    assert result == "PONG"
 

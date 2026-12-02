@@ -1,38 +1,51 @@
-from sqlalchemy import (String,Integer,DateTime,Boolean,
-                        UniqueConstraint,CheckConstraint,Index,ForeignKey,
-                        )
-from sqlalchemy.orm import Mapped,mapped_column,relationship
-from db.base import Base
-from db.models.mixins import UUIDMixins,TimestampMixins
-from sqlalchemy.types import Uuid
+
 import uuid
 
-class Organization(Base,UUIDMixins,TimestampMixins):
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    ForeignKey,
+    Index,
+    String,
+    UniqueConstraint,
+)
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.types import Uuid
+
+from db.base import Base
+from db.models.mixins import UUIDMixins, TimestampMixins
+
+
+class Organization(UUIDMixins, TimestampMixins, Base):
     __tablename__ = "organizations"
 
-    name : Mapped[str] = mapped_column(
-        String(50),
+    name: Mapped[str] = mapped_column(
+        String(150),
         nullable=False,
-        unique=False
-    )
-    slug : Mapped[str] = mapped_column(
-        String(),
-        nullable=True,
-        unique=False
-    )
-    is_active : Mapped[bool] = mapped_column(
-        Boolean,
-        nullable=False
     )
 
-    users : Mapped[list["User"]] = relationship(
+    slug: Mapped[str] = mapped_column(
+        String(100),
+        unique=True,
+        index=True,
+        nullable=False,
+    )
+
+    is_active: Mapped[bool] = mapped_column(
+        Boolean,
+        default=True,
+        server_default="true",
+        nullable=False,
+    )
+
+    users: Mapped[list["User"]] = relationship(
         back_populates="organization",
         cascade="all, delete-orphan",
     )
 
 
-class User(Base,UUIDMixins,TimestampMixins):
-    __tablename__="users"
+class User(UUIDMixins, TimestampMixins, Base):
+    __tablename__ = "users"
 
     __table_args__ = (
         CheckConstraint(
@@ -44,10 +57,13 @@ class User(Base,UUIDMixins,TimestampMixins):
             "email",
             name="uq_users_organization_email",
         ),
-        Index("ix_users_organization_id", "organization_id"),
+        Index(
+            "ix_users_organization_id",
+            "organization_id",
+        ),
     )
 
-    organization_id : Mapped[uuid.UUID] = mapped_column(
+    organization_id: Mapped[uuid.UUID] = mapped_column(
         Uuid(as_uuid=True),
         ForeignKey(
             "organizations.id",
@@ -55,28 +71,36 @@ class User(Base,UUIDMixins,TimestampMixins):
         ),
         nullable=False,
     )
-    email : Mapped[str] = mapped_column(
-        String(255),
-        nullable=False,
-        unique=True
-    )
-    password_hash : Mapped[str] = mapped_column(
+
+    email: Mapped[str] = mapped_column(
         String(255),
         nullable=False,
     )
-    full_name : Mapped[str] = mapped_column(
+
+    password_hash: Mapped[str] = mapped_column(
         String(255),
-        nullable=False
+        nullable=False,
     )
-    role : Mapped[str] = mapped_column(
-        String(255),
-        nullable=False
+
+    full_name: Mapped[str] = mapped_column(
+        String(150),
+        nullable=False,
     )
-    is_active : Mapped[bool] = mapped_column(
+
+    role: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False,
+        default="member",
+        server_default="member",
+    )
+
+    is_active: Mapped[bool] = mapped_column(
         Boolean,
         nullable=False,
-        default=False
+        default=True,
+        server_default="true",
     )
-    organization : Mapped["Organization"] = relationship(
-        back_populates="users"
+
+    organization: Mapped["Organization"] = relationship(
+        back_populates="users",
     )

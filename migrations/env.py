@@ -10,6 +10,7 @@ from alembic import context
 from core.config import get_config
 from db.base import Base
 from db.models.organization import User,Organization
+from db.models.document import Document
 
 settings = get_config()
 

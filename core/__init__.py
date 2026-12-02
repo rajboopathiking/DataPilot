@@ -1,5 +1,5 @@
 from core.config import get_config, Config
-from core.security import hash_password,verify_password,create_access_token
+from core.security import hash_password,verify_password,create_access_token,decode_access_token
 
 __all__ = [
 
@@ -7,5 +7,6 @@ __all__ = [
     "get_config",
     "hash_password",
     "verify_password",
-    "create_access_token"
+    "create_access_token",
+    "decode_access_token"
 ]

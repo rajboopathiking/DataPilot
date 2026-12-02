@@ -1,0 +1,1 @@
+from db.models.document_chunk import DocumentChunk

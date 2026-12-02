@@ -1,0 +1,1 @@
+# Multipage frontend views package

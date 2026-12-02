@@ -25,16 +25,23 @@ def create_access_token(user_id:str,
 
     payload = {
         "sub": f"{user_id}",
-        "org":f"{organization_id}",
-        "jti":f"{uuid.uuid4()}",
-        "iss":settings.jwt_issuer,
-        "aud":settings.jwt_author,
-        "iat":current_time,
-        "exp":expiry_time
+        "org": f"{organization_id}",
+        "jti": f"{uuid.uuid4()}",
+        "iss": settings.jwt_issuer,
+        "aud": settings.jwt_audience,
+        "iat": current_time,
+        "exp": expiry_time,
     }
 
     return jwt.encode(payload=payload,
                       algorithm=settings.jwt_algorithm,
-                      key=settings.jwt_secret_key.get_secret_value(),
-                      issuer=settings.jwt_issuer,
-                      author=settings.jwt_author)
+                      key=settings.jwt_secret_key)
+
+def decode_access_token(token:str):
+    return jwt.decode(
+        token,
+        settings.jwt_secret_key,
+        algorithms=[settings.jwt_algorithm],
+        audience=[settings.jwt_audience, settings.jwt_author],
+        issuer=settings.jwt_issuer,
+    )
