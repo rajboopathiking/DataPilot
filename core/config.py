@@ -46,7 +46,7 @@ class Config(BaseSettings):
     qdrant_collection : str = "datapilot-ai"
     embedding_dim :int = 3072
     log_level : str = "INFO"
-    gemini_api_key : str = os.getenv("GEMINI_API_KEY")
+    gemini_api_key : str = os.getenv("GEMINI_API_KEY", "")
 
 @lru_cache
 def get_config():

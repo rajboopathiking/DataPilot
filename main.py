@@ -1,4 +1,4 @@
-from fastapi import FastAPI,HTTPException,status
+from fastapi import FastAPI,HTTPException,status,Request,Response
 from pydantic import BaseModel
 from core import get_config,Config
 
@@ -13,6 +13,7 @@ from api.v1.documents import router as document_router
 from api.v1.settings import router as settings_router
 
 from fastapi.responses import RedirectResponse
+from core.rate_limiter import limiter,RateLimitExceeded,_rate_limit_exceeded_handler
 
 from services.retrieval.retrieval import vector_store
 from core.llm import get_checkpointer, close_checkpointer
@@ -38,6 +39,13 @@ app = FastAPI(
     lifespan=lifespan
 
 )
+
+app.state.limiter = limiter
+
+app.add_exception_handler(
+        RateLimitExceeded,
+        _rate_limit_exceeded_handler
+    )
 
 # @app.get("/redoc")
 # async def scalar_html():
@@ -68,7 +76,8 @@ async def root():
     )
 
 @app.get("/health",tags=["health"])
-async def root():
+@limiter.limit("2/minute")
+async def health(request: Request, response: Response):
     return {
         "Status":"Running",
         "application":config.app_name

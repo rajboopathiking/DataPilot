@@ -43,3 +43,4 @@ langchain-qdrant
 langchain-google-genai
 alembic
 cryptography
+slowapi

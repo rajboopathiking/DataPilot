@@ -1,7 +1,7 @@
 from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter,File,UploadFile,HTTPException,status
+from fastapi import APIRouter,File,UploadFile,HTTPException,status,Request, Response
 from api.deps import current_user,database_session
 from db.models.document import Document
 from schemas.document import DocumentResponse, DocumentStatus
@@ -9,7 +9,7 @@ from services.document_service import create_document
 from storage.local_storage import LocalStorage
 from workers.document_tasks import process_document
 from services.settings_service import MissingAPIKeyError, require_gemini_api_key
-
+from core.rate_limiter import limiter
 
 from fastapi import BackgroundTasks
 from services.vector_store_services import (
@@ -23,10 +23,13 @@ from uuid import UUID
 from core import get_config
 
 
+
+
 router = APIRouter(
     prefix="/documents",
     tags=["documents"]
 )
+
 
 ALLOWED_EXTENSIONS = {
     ".pdf",
@@ -51,6 +54,7 @@ MIME_TYPES = {
 @router.post("/upload",
              response_model=DocumentResponse,
              status_code=status.HTTP_201_CREATED)
+@limiter.limit("3/month")
 async def upload(current_user : current_user,
                  session : database_session,
                  file : Annotated[
@@ -218,11 +222,11 @@ class QueryRequest(BaseModel):
     organization_id : str | None = None
 
 @router.post("/query")
-async def query(request : QueryRequest, current_user: current_user):
+async def query(req : QueryRequest, current_user: current_user, request : Request, response : Response):
     try:
         res = await query_(
-            query=request.query,
-            id=request.id,
+            query=req.query,
+            id=req.id,
             organization_id=str(current_user.organization_id)
         )
     except MissingAPIKeyError as exc:
