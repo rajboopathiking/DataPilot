@@ -108,6 +108,13 @@ async def _process_document(document_id: UUID) -> None:
                 )
 
                 if document is not None:
+                    if document.status == "indexed":
+                        logger.info(
+                            "Document %s was already indexed; ignoring worker failure.",
+                            document_id,
+                        )
+                        return
+
                     document.status = "failed"
 
                     # Keep the error concise; don't store extracted document text.

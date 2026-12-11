@@ -1,0 +1,11 @@
+{
+  "evidence_id": "EVD-52300555",
+  "hypothesis": "Dynamic host header reflection allows cache poisoning",
+  "target": "authorized.example",
+  "payload_type": "header_reflection",
+  "baseline_state": "Status: 200 OK | Content-Length: 1420 | Server: standard",
+  "tested_state": "Status: 200 OK | Header 'X-Forwarded-Host: evil.com' reflected in Location header",
+  "verdict": "CONFIRMED (Vulnerability reproduced with reproducible differential)",
+  "timestamp": "2026-12-10T18:27:46.375232+00:00",
+  "integrity_hash": "9c4243d7629e91328744155dc28ef9a6516a814e61137cdcc06c6d68368d953c"
+}

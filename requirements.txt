@@ -2,7 +2,7 @@
 pandas 
 fastapi
 granian
-pydataui
+pydataui>=2.24.0
 langchain
 langchain-text-splitters
 langchain-core
@@ -23,7 +23,6 @@ uvicorn
 python-multipart
 pytest
 python-dotenv
-pydataui==1.9.1
 scalar-fastapi
 python-multipart
 aiofiles
@@ -35,7 +34,12 @@ pytest-asyncio
 celery[redis]>=5.4
 redis>=5.0
 qdrant-client
+dnspython
 sentence-transformers
 llama-index
 llama-index-core
 llama-index-vector-stores-qdrant
+langchain-qdrant
+langchain-google-genai
+alembic
+cryptography

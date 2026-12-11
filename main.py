@@ -9,12 +9,22 @@ from contextlib import asynccontextmanager
 
 from api.v1.auth import router as auth_router
 from api.v1.documents import router as document_router
-from api.v1.track1 import router as track1_router
+# from api.v1.track1 import router as track1_router
+from api.v1.settings import router as settings_router
+
+from fastapi.responses import RedirectResponse
+
+from services.retrieval.retrieval import vector_store
+from core.llm import get_checkpointer, close_checkpointer
 
 @asynccontextmanager
 async def lifespan(app : FastAPI):
+    await vector_store.initialize_collection()
+    await get_checkpointer()
     yield
     await close_db()
+    await vector_store.close()
+    await close_checkpointer()
 
 config = get_config()
 
@@ -29,14 +39,14 @@ app = FastAPI(
 
 )
 
-@app.get("/redoc")
-async def scalar_html():
-    return get_scalar_api_reference(
-        openapi_url=app.openapi_url,
-        title=app.title,
-        dark_mode=False,
-        layout="classic",
-    )
+# @app.get("/redoc")
+# async def scalar_html():
+#     return get_scalar_api_reference(
+#         openapi_url=app.openapi_url,
+#         title=app.title,
+#         dark_mode=False,
+#         layout="classic",
+#     )
 
 app.add_middleware(
     CORSMiddleware,
@@ -48,20 +58,14 @@ app.add_middleware(
 
 app.include_router(router=auth_router)
 app.include_router(router=document_router)
-app.include_router(router=track1_router)
+# app.include_router(router=track1_router)
+app.include_router(router=settings_router)
 
 @app.get("/")
 async def root():
-    return {
-        "Title":"Production RAG",
-        "Dashboard": "/ui",
-        "eg" : {
-            "url":"http://127.0.0.1:8000",
-            "docs":"http://127.0.0.1:8000/docs",
-            "redoc": "http://127.0.0.1:8000/redoc",
-            "dashboard":"http://127.0.0.1:8000/ui"
-        }
-    }
+    return RedirectResponse(
+        url="/ui"
+    )
 
 @app.get("/health",tags=["health"])
 async def root():

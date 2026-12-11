@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "evidence_id": "evd_6e859256ddd5",
+    "title": "PoC Reflection Test",
+    "finding_id": "FIND-001",
+    "artifact_type": "http_dump",
+    "sha256": "6e859256ddd57d618f5d932222672e20f944ebddbe8453db928c5f53020e33de",
+    "size_bytes": 587,
+    "timestamp": "2026-12-10T18:27:46.377207+00:00",
+    "content_preview": "{\n  \"evidence_id\": \"EVD-52300555\",\n  \"hypothesis\": \"Dynamic host header reflection allows cache poisoning\",\n  \"target\": \"authorized.example\",\n  \"payload_type\": \"header_reflection\",\n  \"baseline_state\":"
+  },
+  "content": "{\n  \"evidence_id\": \"EVD-52300555\",\n  \"hypothesis\": \"Dynamic host header reflection allows cache poisoning\",\n  \"target\": \"authorized.example\",\n  \"payload_type\": \"header_reflection\",\n  \"baseline_state\": \"Status: 200 OK | Content-Length: 1420 | Server: standard\",\n  \"tested_state\": \"Status: 200 OK | Header 'X-Forwarded-Host: evil.com' reflected in Location header\",\n  \"verdict\": \"CONFIRMED (Vulnerability reproduced with reproducible differential)\",\n  \"timestamp\": \"2026-12-10T18:27:46.375232+00:00\",\n  \"integrity_hash\": \"9c4243d7629e91328744155dc28ef9a6516a814e61137cdcc06c6d68368d953c\"\n}"
+}

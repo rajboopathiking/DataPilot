@@ -1,0 +1,18 @@
+{
+  "servers": {
+    "github-security-mcp": {
+      "command": "npx -y @modelcontextprotocol/server-github",
+      "enabled": false,
+      "allowed_tools": [],
+      "version": "0.1.0",
+      "hash": ""
+    },
+    "filesystem-mcp": {
+      "command": "npx -y @modelcontextprotocol/server-filesystem /tmp",
+      "enabled": false,
+      "allowed_tools": [],
+      "version": "0.1.0",
+      "hash": ""
+    }
+  }
+}

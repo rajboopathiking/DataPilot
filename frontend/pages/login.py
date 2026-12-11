@@ -2,10 +2,10 @@ import pydataui as pdu
 import requests
 
 from frontend.helpers import (
-    DEFAULT_BACKEND_URL,
     app_route,
     auth_card_header,
     extract_http_error,
+    get_backend_url,
     redirect_if_authenticated,
     save_auth_session,
 )
@@ -19,23 +19,24 @@ def handle_login():
 
     if not org_slug or not email or not password:
         pdu.session_state["login_error"] = "Organization slug, email, and password are required."
-        return pdu.rerun()
+        return None
 
     try:
-        data = DataPilotAPI(DEFAULT_BACKEND_URL).login(
+        data = DataPilotAPI(get_backend_url()).login(
             organization_slug=org_slug,
             email=email,
             password=password,
         )
         save_auth_session(data, org_slug)
         pdu.session_state["login_password"] = ""
-        return pdu.switch_page(app_route("/"))
+        pdu.switch_page(app_route("/"))
+        return None
     except requests.HTTPError as exc:
         pdu.session_state["login_error"] = extract_http_error(exc)
     except requests.RequestException as exc:
         pdu.session_state["login_error"] = f"Could not connect to FastAPI: {exc}"
 
-    return pdu.rerun()
+    return None
 
 
 @pdu.page("/login", title="Sign In — DataPilot AI", public=True)
@@ -85,14 +86,16 @@ def login_page():
                         "Sign In",
                         on_click=handle_login,
                         type="primary",
+                        variant="primary",
                         full_width=True,
                     )
 
-                pdu.divider(label="New to DataPilot?")
-                pdu.link_button(
-                    "Create an Organization",
-                    url=app_route("/register"),
-                    new_tab=False,
-                    type="secondary",
-                    style="width: 100%;",
-                )
+                pdu.divider()
+                with pdu.flex(direction="column", gap="sm", style={"width": "100%"}):
+                    pdu.link_button(
+                        "Create an Organization",
+                        url=app_route("/register"),
+                        new_tab=False,
+                        type="secondary",
+                        style="width: 100%;",
+                    )

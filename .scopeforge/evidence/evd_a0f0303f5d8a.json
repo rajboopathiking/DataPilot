@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "evidence_id": "evd_a0f0303f5d8a",
+    "title": "Web Surface Probe - hackthissite.org",
+    "finding_id": "HTS-001",
+    "artifact_type": "http_dump",
+    "sha256": "a0f0303f5d8a300310e96d625e40d00d260ecff04cf1b3c4b71e75ef3e23bb27",
+    "size_bytes": 541,
+    "timestamp": "2026-12-10T18:20:23.355496+00:00",
+    "content_preview": "{\"url\": \"https://www.hackthissite.org\", \"status_code\": 200, \"server\": \"HackThisSite\", \"security_headers\": {\"Strict-Transport-Security\": \"max-age=31536000; includeSubDomains; preload\", \"Content-Securit"
+  },
+  "content": "{\"url\": \"https://www.hackthissite.org\", \"status_code\": 200, \"server\": \"HackThisSite\", \"security_headers\": {\"Strict-Transport-Security\": \"max-age=31536000; includeSubDomains; preload\", \"Content-Security-Policy\": \"child-src 'self' hackthissite.org *.hackthissite.org htscdn.org *.htscdn.org discord.com; form-action 'self' hackthissite.org *.hackthissite.org htscdn.org *.htscdn.org; upgrade-insecure-requests; report-uri https://hackthissite.report-uri.com/r/d/csp/enforce\", \"X-Frame-Options\": \"MISSING\", \"X-Content-Type-Options\": \"MISSING\"}}"
+}

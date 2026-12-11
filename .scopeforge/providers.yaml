@@ -1,0 +1,283 @@
+active: openrouter-free
+providers:
+  claude-3-7-sonnet:
+    name: claude-3-7-sonnet
+    provider: anthropic
+    model: claude-3-7-sonnet-20250219
+    api_key: null
+    api_base: null
+    temperature: 0.1
+    max_tokens: 4096
+    streaming: true
+    extra_headers: {}
+    extra_params: {}
+  claude-3-5-sonnet:
+    name: claude-3-5-sonnet
+    provider: anthropic
+    model: claude-3-5-sonnet-20241022
+    api_key: null
+    api_base: null
+    temperature: 0.1
+    max_tokens: 4096
+    streaming: true
+    extra_headers: {}
+    extra_params: {}
+  gpt-4o:
+    name: gpt-4o
+    provider: openai
+    model: gpt-4o
+    api_key: null
+    api_base: null
+    temperature: 0.1
+    max_tokens: 4096
+    streaming: true
+    extra_headers: {}
+    extra_params: {}
+  gpt-4o-mini:
+    name: gpt-4o-mini
+    provider: openai
+    model: gpt-4o-mini
+    api_key: null
+    api_base: null
+    temperature: 0.1
+    max_tokens: 4096
+    streaming: true
+    extra_headers: {}
+    extra_params: {}
+  ollama-llama3:
+    name: ollama-llama3
+    provider: ollama
+    model: llama3:latest
+    api_key: null
+    api_base: http://localhost:11434/v1
+    temperature: 0.2
+    max_tokens: 4096
+    streaming: true
+    extra_headers: {}
+    extra_params: {}
+  ollama-deepseek-r1:
+    name: ollama-deepseek-r1
+    provider: ollama
+    model: deepseek-r1:latest
+    api_key: null
+    api_base: http://localhost:11434/v1
+    temperature: 0.2
+    max_tokens: 4096
+    streaming: true
+    extra_headers: {}
+    extra_params: {}
+  gemini-flash:
+    name: gemini-flash
+    provider: gemini
+    model: gemini-2.0-flash
+    api_key: null
+    api_base: null
+    temperature: 0.2
+    max_tokens: 4096
+    streaming: true
+    extra_headers: {}
+    extra_params: {}
+  openrouter-free:
+    name: openrouter-free
+    provider: openrouter
+    model: openrouter/free
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.2
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  openrouter-free-nemotron:
+    name: openrouter-free-nemotron
+    provider: openrouter
+    model: nvidia/nemotron-3-ultra-550b-a55b:free
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.2
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  openrouter-free-apodex:
+    name: openrouter-free-apodex
+    provider: openrouter
+    model: apodex/apodex-1.1-mini:free
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.2
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  openrouter-free-qwen:
+    name: openrouter-free-qwen
+    provider: openrouter
+    model: qwen/qwen3.8-27b:free
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.2
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  openrouter-free-gemma:
+    name: openrouter-free-gemma
+    provider: openrouter
+    model: openrouter/free
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.2
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  openrouter-free-liquid:
+    name: openrouter-free-liquid
+    provider: openrouter
+    model: openrouter/free
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.2
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  openrouter-free-deepseek:
+    name: openrouter-free-deepseek
+    provider: openrouter
+    model: openrouter/free
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.2
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  openrouter-free-llama:
+    name: openrouter-free-llama
+    provider: openrouter
+    model: openrouter/free
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.1
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  openrouter-free-gemini:
+    name: openrouter-free-gemini
+    provider: openrouter
+    model: google/gemma-4-31b-it:free
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.1
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  openrouter-claude:
+    name: openrouter-claude
+    provider: openrouter
+    model: anthropic/claude-3.5-sonnet
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.1
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  openrouter-deepseek-r1:
+    name: openrouter-deepseek-r1
+    provider: openrouter
+    model: deepseek/deepseek-r1
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.2
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  openrouter-deepseek-v3:
+    name: openrouter-deepseek-v3
+    provider: openrouter
+    model: deepseek/deepseek-chat
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.2
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  openrouter-llama3:
+    name: openrouter-llama3
+    provider: openrouter
+    model: meta-llama/llama-3.3-70b-instruct
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.1
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  openrouter-qwen:
+    name: openrouter-qwen
+    provider: openrouter
+    model: qwen/qwen-2.5-coder-32b-instruct
+    api_key: null
+    api_base: https://openrouter.ai/api/v1
+    temperature: 0.1
+    max_tokens: 4096
+    streaming: true
+    extra_headers:
+      HTTP-Referer: https://github.com/rajboopathiking/ScopeForge
+      X-Title: ScopeForge Agent Harness
+    extra_params: {}
+  groq-llama3:
+    name: groq-llama3
+    provider: groq
+    model: llama-3.3-70b-versatile
+    api_key: null
+    api_base: https://api.groq.com/openai/v1
+    temperature: 0.1
+    max_tokens: 4096
+    streaming: true
+    extra_headers: {}
+    extra_params: {}
+  mock-secops:
+    name: mock-secops
+    provider: mock
+    model: mock-security-evaluator
+    api_key: null
+    api_base: null
+    temperature: 0.0
+    max_tokens: 4096
+    streaming: true
+    extra_headers: {}
+    extra_params: {}

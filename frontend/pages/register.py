@@ -2,10 +2,10 @@ import pydataui as pdu
 import requests
 
 from frontend.helpers import (
-    DEFAULT_BACKEND_URL,
     app_route,
     auth_card_header,
     extract_http_error,
+    get_backend_url,
     redirect_if_authenticated,
     save_auth_session,
 )
@@ -21,10 +21,10 @@ def handle_register():
 
     if not all([org_name, org_slug, full_name, email, password]):
         pdu.session_state["register_error"] = "All registration fields are required."
-        return pdu.rerun()
+        return None
 
     try:
-        data = DataPilotAPI(DEFAULT_BACKEND_URL).register(
+        data = DataPilotAPI(get_backend_url()).register(
             organization_name=org_name,
             organization_slug=org_slug,
             full_name=full_name,
@@ -33,13 +33,14 @@ def handle_register():
         )
         save_auth_session(data, org_slug)
         pdu.session_state["reg_password"] = ""
-        return pdu.switch_page(app_route("/"))
+        pdu.switch_page(app_route("/"))
+        return None
     except requests.HTTPError as exc:
         pdu.session_state["register_error"] = extract_http_error(exc)
     except requests.RequestException as exc:
         pdu.session_state["register_error"] = f"Could not connect to FastAPI: {exc}"
 
-    return pdu.rerun()
+    return None
 
 
 @pdu.page("/register", title="Create Organization — DataPilot AI", public=True)
@@ -103,6 +104,7 @@ def register_page():
                         "Create Organization & Sign In",
                         on_click=handle_register,
                         type="primary",
+                        variant="primary",
                         full_width=True,
                     )
 

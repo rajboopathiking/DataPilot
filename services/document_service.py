@@ -14,7 +14,8 @@ async def create_document(session : AsyncSession,
                           uploaded_by_user_id : UUID,
                           filename : str,
                           content_type : str,
-                          content : bytes):
+                          content : bytes,
+                          status : str = "uploaded"):
     checksum = hashlib.sha256(content).hexdigest()
 
     storage_key = await storage.save(
@@ -32,7 +33,7 @@ async def create_document(session : AsyncSession,
             content_type=content_type,
             file_size=len(content),
             checksum_sha256=checksum,
-            status="uploaded",
+            status=status,
         )
 
         session.add(document)

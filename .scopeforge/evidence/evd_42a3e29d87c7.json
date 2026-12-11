@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "evidence_id": "evd_42a3e29d87c7",
+    "title": "Missing Security Headers - hackthissite.org Clickjacking Surface",
+    "finding_id": "FIND-002",
+    "artifact_type": "http_dump",
+    "sha256": "42a3e29d87c76f6c0bf9538371aa68f8412f2b1cd16091b4dde7aeb3de478b87",
+    "size_bytes": 1325,
+    "timestamp": "2026-12-10T18:29:42.782030+00:00",
+    "content_preview": "{\"url\": \"https://www.hackthissite.org\", \"status_code\": 200, \"server\": \"HackThisSite\", \"security_headers\": {\"Strict-Transport-Security\": \"max-age=31536000; includeSubDomains; preload\", \"Content-Securit"
+  },
+  "content": "{\"url\": \"https://www.hackthissite.org\", \"status_code\": 200, \"server\": \"HackThisSite\", \"security_headers\": {\"Strict-Transport-Security\": \"max-age=31536000; includeSubDomains; preload\", \"Content-Security-Policy\": \"child-src 'self' hackthissite.org *.hackthissite.org htscdn.org *.htscdn.org discord.com; form-action 'self' hackthissite.org *.hackthissite.org htscdn.org *.htscdn.org; upgrade-insecure-requests; report-uri https://hackthissite.report-uri.com/r/d/csp/enforce\", \"X-Frame-Options\": \"MISSING\", \"X-Content-Type-Options\": \"MISSING\", \"X-XSS-Protection\": \"0\", \"Access-Control-Allow-Origin\": \"*\", \"Feature-Policy\": \"fullscreen *\", \"Public-Key-Pins-Report-Only\": \"pin-sha256=\\\"YLh1dUR9y6Kja30RrAn7JKnbQG/uEtLMkBgFF2Fuihg=\\\"; pin-sha256=\\\"Vjs8r4z+80wjNcr1YKepWQboSIRi63WsWXhIMN+eWys=\\\"; max-age=2592000; includeSubDomains; report-uri=\\\"https://hackthissite.report-uri.com/r/d/hpkp/reportOnly\\\"\"}, \"apex_domain\": \"https://hackthissite.org\", \"apex_headers_identical\": true, \"vulnweb_targets\": {\"testhtml5.vulnweb.com\": \"unreachable (timeout)\", \"vulnweb.com\": \"unreachable (timeout)\"}, \"finding\": \"Missing X-Frame-Options enables clickjacking; missing X-Content-Type-Options enables MIME-sniffing attacks\", \"cvss_vector\": \"CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N\", \"cvss_score\": 5.4, \"timestamp\": \"2026-12-10T18:29:00Z\"}"
+}

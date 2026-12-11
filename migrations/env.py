@@ -2,7 +2,7 @@ import asyncio
 from logging.config import fileConfig
 
 from sqlalchemy import pool
-from sqlalchemy.engine import Connection
+from sqlalchemy.engine import Connection, make_url
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
@@ -11,12 +11,22 @@ from core.config import get_config
 from db.base import Base
 from db.models.organization import User,Organization
 from db.models.document import Document
+from db.models.document_chunk import DocumentChunk
+from db.models.organization_settings import OrganizationSettings
 
 settings = get_config()
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
+
+_async_database_url = make_url(settings.database_url)
+if _async_database_url.drivername == "postgresql":
+    _async_database_url = _async_database_url.set(drivername="postgresql+asyncpg")
+config.set_main_option(
+    "sqlalchemy.url",
+    _async_database_url.render_as_string(hide_password=False),
+)
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
