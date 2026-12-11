@@ -7,6 +7,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from db.session import close_db,check_connection
 from contextlib import asynccontextmanager
 
+from slowapi.middleware import SlowAPIMiddleware
+
 from api.v1.auth import router as auth_router
 from api.v1.documents import router as document_router
 # from api.v1.track1 import router as track1_router
@@ -46,6 +48,8 @@ app.add_exception_handler(
         RateLimitExceeded,
         _rate_limit_exceeded_handler
     )
+
+app.add_middleware(SlowAPIMiddleware)
 
 # @app.get("/redoc")
 # async def scalar_html():

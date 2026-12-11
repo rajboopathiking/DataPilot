@@ -21,6 +21,7 @@ from pydantic import BaseModel
 from uuid import UUID
 
 from core import get_config
+from core.config import logger
 
 
 
@@ -55,14 +56,19 @@ MIME_TYPES = {
              response_model=DocumentResponse,
              status_code=status.HTTP_201_CREATED)
 @limiter.limit("3/month")
-async def upload(current_user : current_user,
+async def upload(
+     request: Request,
+        response: Response,
+        current_user : current_user,
                  session : database_session,
                  file : Annotated[
         UploadFile,
         File(description="Upload PDF, DOCX, TXT, CSV or XLSX"),
         
     ],
-    bg_tasks: BackgroundTasks):
+    bg_tasks: BackgroundTasks,
+   
+):
     settings = get_config()
     print("UPLOAD FUNCTION EXECUTED")
     print("Filename:", file.filename)
@@ -184,6 +190,7 @@ async def delete_document(
     document_id: UUID,
     current_user: current_user,
     session: database_session,
+    background_tasks: BackgroundTasks,
 ):
     document = await session.scalar(
         select(Document).where(
@@ -198,19 +205,51 @@ async def delete_document(
             detail="Document not found.",
         )
 
-    storage = LocalStorage(get_config().storage_dir)
+    organization_id = str(current_user.organization_id)
+    storage_key = document.storage_key
 
     try:
-        await delete_document_from_vectorstore(
-            organization_id=str(current_user.organization_id),
-            document_id=str(document.id),
-        )
-        await storage.delete(document.storage_key)
         await session.delete(document)
         await session.commit()
     except Exception:
         await session.rollback()
         raise
+
+    background_tasks.add_task(
+        delete_document_assets,
+        organization_id=organization_id,
+        document_id=str(document_id),
+        storage_key=storage_key,
+    )
+
+
+async def delete_document_assets(
+    organization_id: str,
+    document_id: str,
+    storage_key: str,
+) -> None:
+    """Remove vectors and the stored file after the API response is sent."""
+    try:
+        await delete_document_from_vectorstore(
+            organization_id=organization_id,
+            document_id=document_id,
+        )
+    except Exception:
+        logger.exception(
+            "Failed to delete vectors for document",
+            organization_id=organization_id,
+            document_id=document_id,
+        )
+
+    try:
+        storage = LocalStorage(get_config().storage_dir)
+        await storage.delete(storage_key)
+    except Exception:
+        logger.exception(
+            "Failed to delete stored file for document",
+            document_id=document_id,
+            storage_key=storage_key,
+        )
 
 
 from services.vector_store_services import query_
